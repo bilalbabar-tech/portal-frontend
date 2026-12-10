@@ -1,0 +1,283 @@
+@import "tailwindcss";
+/* Auth Page CSS  */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+* {
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  font-family: 'Inter', system_ui, sans-serif;
+}
+
+.sidebar-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Firefox */
+  scrollbar-color: #cbd5e1 transparent;
+  /* thumb track (slate-300) */
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  /* slate-300 */
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+  /* slate-400 */
+}
+
+.custom-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5563 #1f2937;
+}
+
+.custom-sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-sidebar-scroll::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 20px;
+}
+
+.custom-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.custom-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+.custom-sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+/* ================= GLASS CARD ================= */
+.glass-card {
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(21, 85, 117, 0.12);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 32px 64px rgba(0, 0, 0, 0.65),
+    0 0 120px rgba(21, 85, 117, 0.08);
+}
+
+/* ================= BUTTON ================= */
+.glow-btn {
+  background: linear-gradient(135deg,
+      #155575 0%,
+      #0e3d56 50%,
+      #082a3c 100%);
+  box-shadow:
+    0 4px 24px rgba(21, 85, 117, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  transition: all 0.25s ease;
+}
+
+.glow-btn:hover {
+  box-shadow:
+    0 8px 32px rgba(21, 85, 117, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  transform: translateY(-1px);
+}
+
+.glow-btn:active {
+  transform: translateY(0px);
+}
+
+/* ================= TABS ================= */
+.tab-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tab-active {
+  background: linear-gradient(135deg,
+      rgba(21, 85, 117, 0.22),
+      rgba(255, 255, 255, 0.08));
+  border-color: rgba(21, 85, 117, 0.5);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(21, 85, 117, 0.25);
+}
+
+/* ================= DECOR ================= */
+.shine-line {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.08),
+      transparent);
+}
+
+.divider-line {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(21, 85, 117, 0.15),
+      transparent);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes float1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(20px, -30px) scale(1.05);
+  }
+}
+
+@keyframes float2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-25px, 20px) scale(0.95);
+  }
+}
+
+@keyframes float3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(15px, 25px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(21, 85, 117, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 12px rgba(21, 85, 117, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 85, 117, 0);
+  }
+}
+
+@keyframes spin-loader {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes checkmark {
+  from {
+    stroke-dashoffset: 30;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ================= UTILS ================= */
+.animate-float1 {
+  animation: float1 8s ease-in-out infinite;
+}
+
+.animate-float2 {
+  animation: float2 10s ease-in-out infinite;
+}
+
+.animate-float3 {
+  animation: float3 7s ease-in-out infinite;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.loader {
+  animation: spin-loader 0.8s linear infinite;
+}
+
+.checkmark-path {
+  stroke-dasharray: 30;
+  animation: checkmark 0.4s ease forwards 0.2s;
+}
+
+/* ================= HOVER ================= */
+.feature-chip:hover {
+  background: rgba(21, 85, 117, 0.12);
+  border-color: rgba(21, 85, 117, 0.3);
+}
+
+/* .date-icon-only::-webkit-datetime-edit {
+  display: none;
+}
+
+.date-icon-only::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  margin-left: auto;
+} */
+
+.date-icon-only {
+  position: relative;
+  min-width: 44px;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+.date-icon-only::-webkit-datetime-edit {
+  display: none;
+}
+
+.date-icon-only::-webkit-calendar-picker-indicator {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+}
