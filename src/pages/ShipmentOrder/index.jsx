@@ -12,7 +12,7 @@ import {
   ChevronRight,
   Pencil,
   CircleCheck,
-  Search,
+  Printer,
 } from "lucide-react";
 import { useSelector } from "react-redux";
 import apis from "../../apis";
@@ -21,6 +21,7 @@ import { calcVolumetricWeight, formatDate } from "../../utils/helper";
 import ViewOrderModal from "./components/ViewOrderModal";
 import CreateAndEditOrderModal from "./components/CreateAndEditOrderModal";
 import StatsCard from "../../components/StatsCard";
+import AirwayBillPrint from "./components/AirwayBillPrint";
 
 const inputClass =
   "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-slate-400 focus:ring-4 focus:ring-slate-100 disabled:bg-slate-50 disabled:text-slate-500";
@@ -60,6 +61,7 @@ export default function index() {
   const [search, setSearch] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [shipmentDirection, setShipmentDirection] = useState("import");
+  const [printOrder, setPrintOrder] = useState(null);
 
   const { user } = useSelector((state) => state.auth);
 
@@ -69,7 +71,7 @@ export default function index() {
         page,
         limit,
         shipmentDirection: direction,
-        ...(date && { shipmentDate: date }),
+        ...(date && { pickupTime: date }),
       }),
     onSuccess: (response, variables) => {
       const { rows, pagination } = getOrdersFromResponse(response);
@@ -172,6 +174,7 @@ export default function index() {
       pickupLocation: values.pickupLocation,
       origin: values.origin,
       consignee: values.consignee,
+      dropoffLocation: values.dropoffLocation,
       destination: values.destination,
       pieceNo: Number(values.pieceNo),
       weight: Number(values.weight),
@@ -254,6 +257,17 @@ export default function index() {
 
   const totalPages = pagination?.totalPages ?? 1;
   const totalOrders = pagination?.totalDocs ?? orders.length;
+
+  useEffect(() => {
+    if (!printOrder) return;
+    const clear = () => setPrintOrder(null);
+    window.addEventListener("afterprint", clear);
+    const t = setTimeout(() => window.print(), 300);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("afterprint", clear);
+    };
+  }, [printOrder]);
 
   return (
     <div className="min-h-full space-y-6 text-slate-800">
@@ -366,6 +380,7 @@ export default function index() {
             {[
               { value: "import", label: "Import" },
               { value: "export", label: "Export" },
+              { value: "domestic", label: "Domestic" },
             ].map((tab) => {
               const active = shipmentDirection === tab.value;
               return (
@@ -497,10 +512,16 @@ export default function index() {
                         <button
                           type="button"
                           onClick={() => openEditModal(order)}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                          className="mx-0.5 my-1 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                         >
                           <Pencil size={14} />
-                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {setPrintOrder(order); toast.info("Opening print preview...");}}
+                          className="mx-0.5 my-1 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        >
+                          <Printer size={14} />
                         </button>
                       </td>
                     </tr>
@@ -564,6 +585,13 @@ export default function index() {
       {modalOpen && (
         <CreateAndEditOrderModal closeModal={closeModal} editingOrder={editingOrder} submitting={submitting} handleSubmit={handleSubmit} />
       )}
+
+      {printOrder && (
+        <div className="print-only text-center">
+          <AirwayBillPrint shipment={printOrder} />
+        </div>
+      )}
+
     </div>
   );
 }

@@ -1,0 +1,185 @@
+/* ---------- Page setup (A4 landscape) ---------- */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+.waybill-sheet {
+  width: 281mm; /* 297mm - 2 x 8mm margin */
+  margin: 0 auto;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  box-sizing: border-box;
+}
+.waybill-sheet * {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+.wb-header {
+  position: relative;
+  /* text-align: center; */
+  padding-bottom: 1mm;
+}
+.wb-logo {
+  height: 15mm;
+  display: block;
+  margin: 0 auto 1mm;
+}
+.wb-brand {
+  font-size: 15pt;
+  letter-spacing: 0.3px;
+  font-weight: 800;
+}
+.wb-legal {
+  font-size: 14pt;
+  font-weight: 600;
+}
+.wb-addr {
+  font-size: 9pt;
+}
+.wb-header-right {
+  position: absolute;
+  right: 12mm;
+  bottom: 2mm;
+  display: flex;
+  align-items: flex-end;
+  gap: 8mm;
+  text-align: left;
+}
+.wb-type {
+  font-weight: 700;
+  font-size: 11pt;
+  line-height: 1.25;
+}
+.wb-no {
+  font-weight: 700;
+  font-size: 12pt;
+}
+
+/* ---------- Table ---------- */
+.wb-table {
+  border: 0.5mm solid #000;
+}
+.wb-row {
+  display: grid;
+  border-bottom: 0.4mm solid #000;
+}
+.wb-table > .wb-row:last-child {
+  border-bottom: none;
+}
+.wb-r1 {
+  grid-template-columns: 1fr 2fr 1.5fr 1.5fr;
+  min-height: 10mm;
+}
+.wb-half {
+  grid-template-columns: 1fr 1fr;
+}
+.wb-r3 {
+  grid-template-columns: 1.4fr 1.6fr 3fr;
+}
+.wb-tall {
+  min-height: 24mm;
+}
+.wb-sign {
+  min-height: 12mm;
+}
+.wb-sign-sm {
+  min-height: 11mm;
+}
+.wb-thin {
+  min-height: 0;
+}
+
+.wb-cell {
+  padding: 1.2mm 2mm;
+  border-right: 0.4mm solid #000;
+  min-width: 0;
+}
+.wb-row > .wb-cell:last-child {
+  border-right: none;
+}
+
+.wb-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 9pt;
+}
+.wb-value {
+  font-weight: 400;
+  font-size: 10pt;
+}
+.wb-multiline {
+  white-space: pre-line;
+  font-size: 11pt;
+}
+.wb-center-label {
+  /* text-align: center; */
+}
+.wb-inline {
+  display: flex;
+  gap: 2mm;
+  align-items: baseline;
+}
+
+.wb-disclaimer {
+  padding: 1.5mm 2mm;
+  font-size: 8pt;
+  line-height: 1.35;
+  border-bottom: 0.4mm solid #000;
+  text-align: start;
+  /* min-height: 10mm; */
+}
+
+/* ---------- Print rules ---------- */
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .waybill-sheet,
+  .waybill-sheet * {
+    visibility: visible;
+  }
+  .waybill-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    page-break-inside: avoid;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Screen preview: paper jaisa dikhane ke liye */
+@media screen {
+  .waybill-sheet {
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    padding: 4mm;
+    margin: 12px auto;
+  }
+}
+
+.block {
+  text-align: start;
+}
+
+.fs9 {
+  font-size: 9pt;
+}
+
+.h15mm{
+  max-height: 11mm !important;
+  padding-top: 0;
+  padding-bottom: 0;
+}

@@ -143,6 +143,7 @@ const ViewOrderModal = ({ viewOrder, setViewOrder, openEditModal }) => {
             <DetailItem label="Pickup Location" value={viewOrder.pickupLocation} />
             <DetailItem label="Origin" value={viewOrder.origin} />
             <DetailItem label="Consignee" value={viewOrder.consignee} />
+            <DetailItem label="Dropoff Location" value={viewOrder.dropoffLocation} />
             <DetailItem label="Destination" value={viewOrder.destination} />
             <DetailItem label="Weight (kg)" value={viewOrder.weight} />
             <DetailItem label="Temperature" value={viewOrder.temperature} />

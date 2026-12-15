@@ -20,6 +20,7 @@ export const DECLARE_VALUE_TYPES = ["PKR", "USD", "EUR", "GBP", "AED"];
 export const BOX_TYPE_OPTIONS = [
   "10 NZ",
   "15 L",
+  "28 L",
   "30 L",
   "45 L",
   "12 L",
@@ -29,4 +30,4 @@ export const BOX_TYPE_OPTIONS = [
   "Other",
 ];
 export const MODE_OF_TRANSPORT_OPTIONS = ["air", "sea", "road"];
-export const SHIPMENT_DIRECTION_OPTIONS = ["import", "export"];
+export const SHIPMENT_DIRECTION_OPTIONS = ["import", "export", "domestic"];

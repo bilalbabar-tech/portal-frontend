@@ -12,6 +12,7 @@ import ShipmentOrder from "../../pages/ShipmentOrder/index";
 import { getAvatarData } from "../../utils/helper";
 import AnalyticsDashboard from "../../pages/AnalyticsDashboard";
 import RolesPermissions from "../../pages/RolesPermissions";
+import ProtectedRoute from "../../components/ProtectedRoute";
 
 export const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -103,7 +104,18 @@ export const DashboardLayout = () => {
                 element={<Navigate to="/operations/shipment-order" replace />}
               />
               <Route path="/operations/shipment-analytics" element={<AnalyticsDashboard />} />
-              <Route path="/operations/shipment-order" element={<ShipmentOrder />} />
+              {/* <Route path="/operations/shipment-order" element={<ShipmentOrder />} /> */}
+              <Route 
+                  path="/operations/shipment-order" 
+                  element={
+                      <ProtectedRoute
+                          module="operations-shipment-order"
+                          action="edit"
+                      >
+                        <ShipmentOrder />
+                      </ProtectedRoute>
+                  }
+              />
               <Route path="/administartion/roles-permissions" element={<RolesPermissions />} />
             </Routes>
           </div>

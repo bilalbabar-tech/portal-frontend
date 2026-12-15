@@ -2,6 +2,12 @@ import * as Yup from "yup";
 import { toDateInputValue, toDateTimeLocalValue } from "../../../utils/helper";
 import { DECLARE_VALUE_TYPES, STATUS_OPTIONS, TEMPERATURE_OPTIONS, MODE_OF_TRANSPORT_OPTIONS, SHIPMENT_DIRECTION_OPTIONS } from ".";
 
+const getLocalDateTime = () => {
+    const date = new Date();
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+        .toISOString();
+};
+
 export const EMPTY_FORM = {
     studyName: "",
     airwayBillNumber: "",
@@ -9,13 +15,14 @@ export const EMPTY_FORM = {
     pickupLocation: "",
     origin: "",
     consignee: "",
+    dropoffLocation: "",
     destination: "",
     pieceNo: 1,
     weight: "",
     description: "",
     temperature: "",
     // notifyUsers: "",
-    shipmentDate: "",
+    shipmentDate: getLocalDateTime().slice(0, 10),
     status: "pending",
     typeOfBox: [],
     length: "",
@@ -25,14 +32,14 @@ export const EMPTY_FORM = {
     declareValueType: "PKR",
     modeOfTransport: "",
     shipmentDirection: "",
-    estimatedPickupTime: "",
-    pickupTime: "",
-    cutOffTime: "",
-    estimatedTimeDeparture: "",
+    estimatedPickupTime: getLocalDateTime().slice(0, 16),
+    pickupTime: getLocalDateTime().slice(0, 16),
+    cutOffTime: getLocalDateTime().slice(0, 16),
+    estimatedTimeDeparture: getLocalDateTime().slice(0, 16),
     departedAsPlanned: false,
-    estimatedTimeArrival: "",
+    estimatedTimeArrival: getLocalDateTime().slice(0, 16),
     arrivedAsPlanned: false,
-    deliverDateTime: "",
+    deliverDateTime: getLocalDateTime().slice(0, 16),
     driverName: "",
     vehicleRegNo: "",
     startKM: "",
@@ -48,6 +55,7 @@ export const validationSchema = Yup.object({
     pickupLocation: Yup.string().trim().required("Pickup location is required"),
     origin: Yup.string().trim().required("Origin is required"),
     consignee: Yup.string().trim().required("Consignee is required"),
+    dropoffLocation: Yup.string().trim().required("Dropoff location location is required"),
     destination: Yup.string().trim().required("Destination is required"),
     pieceNo: Yup.number()
         .typeError("Enter a valid piece number")
@@ -141,6 +149,7 @@ export const getInitialValues = (editingOrder) => {
         pickupLocation: editingOrder.pickupLocation || "",
         origin: editingOrder.origin || "",
         consignee: editingOrder.consignee || "",
+        dropoffLocation: editingOrder.dropoffLocation || "",
         destination: editingOrder.destination || "",
         pieceNo: editingOrder.pieceNo ?? 1,
         weight: editingOrder.weight ?? "",

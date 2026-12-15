@@ -316,6 +316,15 @@ const CreateAndEditOrderModal = ({ closeModal, editingOrder, submitting, handleS
                                             formik={formik}
                                             required
                                             disabled={!!editingOrder}
+                                            maxLength={50}
+                                            onChange={(e) => {
+                                                const rawValue = e.target.value.replace(/-/g, "");
+                                                const formattedValue =
+                                                    rawValue.length > 3
+                                                        ? `${rawValue.slice(0, 3)}-${rawValue.slice(3)}`
+                                                        : rawValue;
+                                                formik.setFieldValue("airwayBillNumber", formattedValue);
+                                            }}
                                         />
                                         <FormField label="Shipper" name="shipper" formik={formik} required />
                                         <FormField
@@ -326,6 +335,12 @@ const CreateAndEditOrderModal = ({ closeModal, editingOrder, submitting, handleS
                                         />
                                         <FormField label="Origin" name="origin" formik={formik} required />
                                         <FormField label="Consignee" name="consignee" formik={formik} required />
+                                        <FormField
+                                            label="Dropoff Location"
+                                            name="dropoffLocation"
+                                            formik={formik}
+                                            required
+                                        />
                                         <FormField
                                             label="Destination"
                                             name="destination"
